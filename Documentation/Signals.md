@@ -191,7 +191,7 @@ public class Greeter : IInitializable, IDisposable
 
 Note that if you go this route that you need to enable UniRx integration as described <a href="../README.md#unirx-integration">here</a>.
 
-As you can see in the the above examples, you can either directly bind a handler method to a signal in an installer using `BindSignal` (first example) or you can have your signal handler attach and detach itself to the signal (second and third examples)
+As you can see in the above examples, you can either directly bind a handler method to a signal in an installer using `BindSignal` (first example) or you can have your signal handler attach and detach itself to the signal (second and third examples)
 
 Details of how this works are explained in the following sections.
 
@@ -512,11 +512,11 @@ When event driven program is abused, it is possible to find yourself in "callbac
 
 One of the problems of the signals is that when you subscribe to their types you are coupling your concrete signal types to the subscribers
 
-For example, Lets say I have a player and i want to save the game when i finish a level.
+For example, Lets say I have a player and I want to save the game when I finish a level.
 Ok easy, I create ``SignalLevelCompleted`` and then I subscribe it to my ``SaveGameSystem``
-then I also want to save when i reach a checkpoint, again i create ``SignalCheckpointReached``
+then I also want to save when I reach a checkpoint, again I create ``SignalCheckpointReached``
 and then I subscribe it to my ``SaveGameSystem``
-you are begining to get something like this...
+you are beginning to get something like this...
 ```csharp
 public class Example
 {
@@ -588,15 +588,15 @@ public struct SignalLevelCompleted : ISignalGameSaver{}
 public interface ISignalGameSaver{}
 ```
 
-Now your ``SaveGameSystem`` doesnt knows about CheckPoints nor Level events, and just reacts to signals that save the game.
+Now your ``SaveGameSystem`` doesn't knows about CheckPoints nor Level events, and just reacts to signals that save the game.
 The main difference is in the Signal declaration and Firing
  - ``DeclareSignalWithInterfaces`` works like ``DeclareSignal`` but it declares the interfaces too.
  - ``AbstractFire`` is the same that ``Fire`` but it fires the interfacesjust if you have Declared the signal with interfaces 
  otherwise it will throw an exception.
 
 Ok, let's show even more power.
-Now i create another signal for the WorldDestroyed Achievement "SignalWorldDestroyed"
-But i also want my SoundSystem to play sounds when i reach a checkpoint and/or unlock an Achievement
+Now I create another signal for the WorldDestroyed Achievement "SignalWorldDestroyed"
+But I also want my SoundSystem to play sounds when I reach a checkpoint and/or unlock an Achievement
 So the code could look like this.
 ```csharp
 public class Example
@@ -683,6 +683,6 @@ Most of the default settings for signals can be overriden via a settings propert
 
 **Missing Handler Default Response** - This value controls the default value when **RequireSubscriber**/**OptionalSubscriber**/**OptionalSubscriberWithWarning** is not specified for a call to `DeclareSignal`.  By default it is set to **OptionalSubscriber**.
 
-**Require Strict Unsubscribe** - When true, this will cause exceptions to be thrown if the scene ends and there are still signal handlers that have not yet unsubscribed yet.  By default it is false.
+**Require Strict Unsubscribe** - When true, this will cause exceptions to be thrown if the scene ends and there are still signal handlers that have not yet unsubscribed.  By default it is false.
 
 **Default Async Tick Priority** - This value controls the default tick priority when `RunAsync` is used with `DeclareSignal` but `WithTickPriority` is left unset.  By default it is set to 1, which will cause the signal handlers to be invoked right after all the normal tickables have been called.  This default is chosen because it will ensure that the signal is handled in the same frame that it is triggered, which can be important if the signal affects how the frame is rendered.

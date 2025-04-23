@@ -85,7 +85,7 @@
 New Features
 * Changed SceneLoader methods to use optional arguments instead of overloads to allow only specifying parameters of interest
 * Added CustomPoolableManager class to allow passing arguments to IPoolable<T> derived classes
-* Added non generic variant of DeclareSignal method
+* Added non-generic variant of DeclareSignal method
 * Added support for NSubstitute usage with auto mocking
 
 Bug fixes
@@ -118,7 +118,7 @@ Minor bug fixes, a few extra bind methods, and one minor breaking api change in 
 Notable
 - Added new bind methods FromScriptableObject and FromNewScriptableObject bind methods for cases where you already have the ScriptableObject reference at install time
 - Added new subcontainer bind method ByInstanceGetter
-- Bug fix - the inject order was wrong in some rare edge cases (ie. sometimes objects would receive injected parameters that have not themsevles been injected yet)
+- Bug fix - the inject order was wrong in some rare edge cases (i.e. sometimes objects would receive injected parameters that have not themsevles been injected yet)
 - Bug fix - readonly properties were not injectable
 - Added ability to declare signals at runtime after install
 - Fixed playmode tests to work inside builds instead of just in editor
@@ -127,7 +127,7 @@ Notable
 Minor
 - Fixed Pool Monitor window to support unity dark theme
 - Changed the visual order of installer types on context to match their execution order
-- Bug fix - classes in the System namespace (ie. Stopwatch) were not able to be created by zenject
+- Bug fix - classes in the System namespace (i.e. Stopwatch) were not able to be created by zenject
 - Fixed minor bugs with validation
 - Fixed warnings in unity 2018 and unity 2019
 - Fixed OnInstantiate method to work properly in cases where you bind multiple types to a new prefab
@@ -141,7 +141,7 @@ Minor bug fixes and a few minor extra features
 - Changed the visual order of installer types on context to match their execution order
 - Bug fix - readonly properties were not injectable
 - Fixed OnInstantiate method to work properly in cases where you bind multiple types to a new prefab
-- Bug fix - classes in the System namespace (ie. Stopwatch) were not able to be created by zenject
+- Bug fix - classes in the System namespace (i.e. Stopwatch) were not able to be created by zenject
 - Added the ability to specify the signal type explicitly in Fire and TryFire methods
 - Fixed some compiler warnings
 - Added new subcontainer bind method ByInstanceGetter
@@ -152,7 +152,7 @@ Minor bug fixes
 
 - Fixed compiler error related to the test framework asmdef
 - Fixed issue with reflection baking on Unity 2018.3
-- Changed the visual order of installers in contexts to match the actual order they are executed in (eg. scriptable object installers first)
+- Changed the visual order of installers in contexts to match the actual order they are executed in (e.g. scriptable object installers first)
 
 ## Version 7.3.0 (October 6, 2018)
 
@@ -257,7 +257,7 @@ Significant:
 - Replaced the signals system with a very different 'event bus' like approach.  Also fully decoupled signals from zenject core so it can be unchecked from OptionalExtras when importing
 - Removed ability to use AsSingle with the same type across multiple bind statements.  If you want to map multiple contracts to the same AsSingle, you need to include multiple types in the Bind(..) or use FromResolve
 - Renamed Factory<> to PlaceholderFactory<>
-- Changed behaviour during OnApplicationQuit to not forcefully destroy all scenes and their contents.  This was added previously to force a reasonable destruction order, however it breaks things on android so was turned off by default.  However it can be re-enabled via ZenjectSettings for people that need a predictable destruction order
+- Changed behaviour during OnApplicationQuit to not forcefully destroy all scenes and their contents.  This was added previously to force a reasonable destruction order, however it breaks things on android so was turned off by default.  However, it can be re-enabled via ZenjectSettings for people that need a predictable destruction order
 - Changed validate keyboard shortcut from CTRL+SHIFT+V to CTRL+ALT+V to avoid conflict with Vuforia
 
 Notable:
@@ -348,7 +348,7 @@ Notable
 - Bug fix - FromNewComponentOnNewGameObject was causing [Inject] methods to be executed after awake
 - Added support for declaring collections of dependencies using IList<> instead of just List<>
 - Bug fix - validation wasn't working when using FromResolveGetter with identifiers
-- Changed to skip analyzing unity types (ie. those inside UnityEngine namespace) to minimize reflection costs
+- Changed to skip analyzing unity types (i.e. those inside UnityEngine namespace) to minimize reflection costs
 - Fixed AutoMocking to work by upgrading to newer Moq dll
 
 Minor
@@ -382,7 +382,7 @@ Minor release with just a few fixes.
 Notable
 - Fixes related to upgrading to Unity 5.6
 - Moved Zenject folder to plugins directory
-- Changed to trigger injection before Awake / OnEnable / Start for dynamically instantaited prefabs. This is nice because you can treat [Inject] methods more like constructors, and then use Awake/Start for initialization logic, for both dynamically created objects and objects in the scene at the start
+- Changed to trigger injection before Awake / OnEnable / Start for dynamically instantiated prefabs. This is nice because you can treat [Inject] methods more like constructors, and then use Awake/Start for initialization logic, for both dynamically created objects and objects in the scene at the start
 - Marked the [Inject] attribute with MeansImplicitUseAttribute to improve integration with JetBrains Resharper
 - Fixed bug that was happening when using ZenjectSceneLoader with LoadSceneMode.Single (it was destroying ProjectContext)
 - Added support for declaring [Inject] methods with return type IEnumerator similar to Start
@@ -444,7 +444,7 @@ Changes
 - Updated sample projects to be easier to understand
 - Improved error messages to include full type names
 - Changed list bindings to default to optional so that you don't have to do this explicitly constantly
-- Changed to require that the scope be explicitly set for some of the bind methods to avoid extremely common errors of accidentally leaving it as transient.  Bind methods that are more like "look ups" (eg. FromMethod, FromComponentInParents, etc.) have it as optional, however bind methods that create new instances require that it be set explicitly
+- Changed to require that the scope be explicitly set for some of the bind methods to avoid extremely common errors of accidentally leaving it as transient.  Bind methods that are more like "look ups" (e.g. FromMethod, FromComponentInParents, etc.) have it as optional, however bind methods that create new instances require that it be set explicitly
 - Renamed BindAllInterfaces to BindInterfacesTo and BindAllInterfacesAndSelf to BindInterfacesAndSelfTo to avoid the extremely common mistake of forgetting the To
 - Removed support for passing arguments to InjectGameObject and InstantiatePrefab methods (issue #125)
 - Removed UnityEventManager since it isn't core to keep things lightweight
@@ -579,17 +579,17 @@ Bug fixes
 - Renamed GlobalCompositionRoot to ProjectCompositionRoot and FacadeCompositionRoot to GameObjectCompositionRoot.
 - Added more intuitive bindings for creating subcontainers. eg: Container.Bind().ToSubContainerResolve().ByPrefab()
 - Added WithGameObjectName and WithGroupName bind methods to prefab or game object related bindings
-- Made another big chagne to the fluent interface to avoid having duplicate methods for with Self and Concrete. Now you choose between Container.Bind().ToSelf() and Container.Bind().To(). ToSelf is assumed if unspecified
+- Made another big change to the fluent interface to avoid having duplicate methods for with Self and Concrete. Now you choose between Container.Bind().ToSelf() and Container.Bind().To(). ToSelf is assumed if unspecified
 - Changed Triggers to directly expose the signal event so they can be used as if they are signals
 - Added concept of ScriptableObjectInstaller - especially useful for use with settings
 - Added ZenjectSceneLoader class to allow additively loading other scenes as children or siblings of existing scene
-- Changed scene decorators to work more intuitively with the multi-scene editting features of Unity 5.3+. You can now drag in multiple scenes together, and as long as you use DecoratorCompositionRoot in scenes above a main scene, they will be loaded together.
+- Changed scene decorators to work more intuitively with the multi-scene editing features of Unity 5.3+. You can now drag in multiple scenes together, and as long as you use DecoratorCompositionRoot in scenes above a main scene, they will be loaded together.
 - Removed IncludeInactive flag. Now always injects into inactive game objects. This was kinda necessary because validation needs to control the active flag
 - Removed the concept of one single DependencyRoot in favour of having any number of them, using binding with identifier. Also added NonLazy() bind method to make this very easy
 - Added new attribute ZenjectAllowDuringValidation for use with installer setting objects that you need during validation
 - Changed validation to occur at runtime to be more robust and less hacky. Now works by adding dummy values to mark which dependencies have successfully been found
 - Renamed BindPriority to BindExecutionOrder
-- Removed support for binary version of Zenject. This was necessary since Zenject now needs to use some unity defines (eg. UNITY_EDITOR) which doesn't work in DLLs
+- Removed support for binary version of Zenject. This was necessary since Zenject now needs to use some unity defines (e.g. UNITY_EDITOR) which doesn't work in DLLs
 
 ---------
 
@@ -656,7 +656,7 @@ Bug fixes
 ## Version 3.2 (December 20, 2015)
 - Added the concept of "Commands" and "Signals".  See documentation for details.
 - Fixed validation for decorator scenes that open decorator scenes.
-- Changed to be more strict when using a combination of differents kinds of ToSingle<>, since there should only be one way to create the singleton.
+- Changed to be more strict when using a combination of different kinds of ToSingle<>, since there should only be one way to create the singleton.
 - Added ToSingleFactory bind method, for cases where you have complex construction requirements and don't want to use ToSingleMethod
 - Removed the InjectFullScene flag on SceneCompositionRoot.  Now always injects on the full scene.
 - Renamed AllowNullBindings to IsValidating so it can be used for other kinds of validation-only logic
@@ -669,7 +669,7 @@ Bug fixes
 - Added an Open button in scene decorator comp root for easily jumping to the decorated scene
 - Removed support for object graph visualization since I hadn't bothered maintaining it
 - Got the optional Moq extension method ToMock() working again
-- Fixed scene decorators to play more nicely with Unity's own way of handling LoadLevelAdditive.  Decorated scenes are now organized in the scene heirarchy under scene headings just like when calling LoadLevelAdditive normally
+- Fixed scene decorators to play more nicely with Unity's own way of handling LoadLevelAdditive.  Decorated scenes are now organized in the scene hierarchy under scene headings just like when calling LoadLevelAdditive normally
 
 ---------
 
