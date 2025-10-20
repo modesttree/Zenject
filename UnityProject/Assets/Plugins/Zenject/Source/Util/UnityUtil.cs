@@ -127,7 +127,12 @@ namespace ModestTree.Util
 
         public static IEnumerable<GameObject> GetAllGameObjects()
         {
+#if UNITY_6000
+            return Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)
+                .Select(x => x.gameObject);
+#else
             return GameObject.FindObjectsOfType<Transform>().Select(x => x.gameObject);
+#endif
         }
 
         public static List<GameObject> GetAllRootGameObjects()

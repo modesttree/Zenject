@@ -101,9 +101,13 @@ namespace Zenject
             ProfileBlock.UnityMainThread = Thread.CurrentThread;
 #endif
 
+#if UNITY_6000
+            Assert.That(FindObjectsByType<ProjectContext>(FindObjectsSortMode.None).IsEmpty(),
+                "Tried to create multiple instances of ProjectContext!");
+#else
             Assert.That(FindObjectsOfType<ProjectContext>().IsEmpty(),
                 "Tried to create multiple instances of ProjectContext!");
-
+#endif
             var prefab = TryGetPrefab();
 
             var prefabWasActive = false;
