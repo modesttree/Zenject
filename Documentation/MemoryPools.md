@@ -37,7 +37,7 @@ Before understanding memory pools it would be helpful to understand factories, s
 
 It doesn't take long when developing games in Unity before you realize that proper memory management is very important if you want your game to run smoothly (especially on mobile).  Depending on the constraints of the platform and the type of game you are working on, it might be very important to avoid unnecessary heap allocations as much as possible.  One very effective way to do this is to use memory pools.
 
-As an example let's look at at a case where we are dynamically creating a class:
+As an example let's look at a case where we are dynamically creating a class:
 
 ```csharp
 public class Foo
