@@ -118,7 +118,7 @@ Minor bug fixes, a few extra bind methods, and one minor breaking api change in 
 Notable
 - Added new bind methods FromScriptableObject and FromNewScriptableObject bind methods for cases where you already have the ScriptableObject reference at install time
 - Added new subcontainer bind method ByInstanceGetter
-- Bug fix - the inject order was wrong in some rare edge cases (ie. sometimes objects would receive injected parameters that have not themsevles been injected yet)
+- Bug fix - the inject order was wrong in some rare edge cases (ie. sometimes objects would receive injected parameters that have not themselves been injected yet)
 - Bug fix - readonly properties were not injectable
 - Added ability to declare signals at runtime after install
 - Fixed playmode tests to work inside builds instead of just in editor
@@ -382,7 +382,7 @@ Minor release with just a few fixes.
 Notable
 - Fixes related to upgrading to Unity 5.6
 - Moved Zenject folder to plugins directory
-- Changed to trigger injection before Awake / OnEnable / Start for dynamically instantaited prefabs. This is nice because you can treat [Inject] methods more like constructors, and then use Awake/Start for initialization logic, for both dynamically created objects and objects in the scene at the start
+- Changed to trigger injection before Awake / OnEnable / Start for dynamically instantiated prefabs. This is nice because you can treat [Inject] methods more like constructors, and then use Awake/Start for initialization logic, for both dynamically created objects and objects in the scene at the start
 - Marked the [Inject] attribute with MeansImplicitUseAttribute to improve integration with JetBrains Resharper
 - Fixed bug that was happening when using ZenjectSceneLoader with LoadSceneMode.Single (it was destroying ProjectContext)
 - Added support for declaring [Inject] methods with return type IEnumerator similar to Start
@@ -469,7 +469,7 @@ Bug fixes
 - Fixed WithArguments bind method to support passing null values
 - Fixed context menu to work properly when creating installers etc. issue #200
 - Fixed issue with ZenUtilInternal.InjectGameObjectForComponent method to support looking up non-monobehaviours.
-- Fixed NonLazy() bind method to work properly wtihin sub containers
+- Fixed NonLazy() bind method to work properly within sub containers
 
 ---------
 
@@ -504,9 +504,9 @@ Bug fixes
 
 ## Version 4.5 (September 1, 2016)
 - Fixed DiContainer.ResolveTypeAll() method to properly search in parent containers
-- Fixed exception that was occuring with Factories when using derived parameter types
+- Fixed exception that was occurring with Factories when using derived parameter types
 - Fixed FromResolve to properly search in parent containers
-- Fixed exception that was occuring with FromMethod when using derived parameter types
+- Fixed exception that was occurring with FromMethod when using derived parameter types
 
 ---------
 
@@ -537,7 +537,7 @@ Bug fixes
 - (bug) Fixed PrefabFactory to work with abstract types
 - (bug) Fixed some bugs related to convention binding
 - (bug) Fixed bug with Unity 5.3.5 where the list of installers would not serialize properly
-- (but) Fixed minor bug with validation
+- (bug) Fixed minor bug with validation
 
 ---------
 
@@ -579,11 +579,11 @@ Bug fixes
 - Renamed GlobalCompositionRoot to ProjectCompositionRoot and FacadeCompositionRoot to GameObjectCompositionRoot.
 - Added more intuitive bindings for creating subcontainers. eg: Container.Bind().ToSubContainerResolve().ByPrefab()
 - Added WithGameObjectName and WithGroupName bind methods to prefab or game object related bindings
-- Made another big chagne to the fluent interface to avoid having duplicate methods for with Self and Concrete. Now you choose between Container.Bind().ToSelf() and Container.Bind().To(). ToSelf is assumed if unspecified
+- Made another big change to the fluent interface to avoid having duplicate methods for with Self and Concrete. Now you choose between Container.Bind().ToSelf() and Container.Bind().To(). ToSelf is assumed if unspecified
 - Changed Triggers to directly expose the signal event so they can be used as if they are signals
 - Added concept of ScriptableObjectInstaller - especially useful for use with settings
 - Added ZenjectSceneLoader class to allow additively loading other scenes as children or siblings of existing scene
-- Changed scene decorators to work more intuitively with the multi-scene editting features of Unity 5.3+. You can now drag in multiple scenes together, and as long as you use DecoratorCompositionRoot in scenes above a main scene, they will be loaded together.
+- Changed scene decorators to work more intuitively with the multi-scene editing features of Unity 5.3+. You can now drag in multiple scenes together, and as long as you use DecoratorCompositionRoot in scenes above a main scene, they will be loaded together.
 - Removed IncludeInactive flag. Now always injects into inactive game objects. This was kinda necessary because validation needs to control the active flag
 - Removed the concept of one single DependencyRoot in favour of having any number of them, using binding with identifier. Also added NonLazy() bind method to make this very easy
 - Added new attribute ZenjectAllowDuringValidation for use with installer setting objects that you need during validation
@@ -656,7 +656,7 @@ Bug fixes
 ## Version 3.2 (December 20, 2015)
 - Added the concept of "Commands" and "Signals".  See documentation for details.
 - Fixed validation for decorator scenes that open decorator scenes.
-- Changed to be more strict when using a combination of differents kinds of ToSingle<>, since there should only be one way to create the singleton.
+- Changed to be more strict when using a combination of different kinds of ToSingle<>, since there should only be one way to create the singleton.
 - Added ToSingleFactory bind method, for cases where you have complex construction requirements and don't want to use ToSingleMethod
 - Removed the InjectFullScene flag on SceneCompositionRoot.  Now always injects on the full scene.
 - Renamed AllowNullBindings to IsValidating so it can be used for other kinds of validation-only logic
@@ -669,7 +669,7 @@ Bug fixes
 - Added an Open button in scene decorator comp root for easily jumping to the decorated scene
 - Removed support for object graph visualization since I hadn't bothered maintaining it
 - Got the optional Moq extension method ToMock() working again
-- Fixed scene decorators to play more nicely with Unity's own way of handling LoadLevelAdditive.  Decorated scenes are now organized in the scene heirarchy under scene headings just like when calling LoadLevelAdditive normally
+- Fixed scene decorators to play more nicely with Unity's own way of handling LoadLevelAdditive.  Decorated scenes are now organized in the scene hierarchy under scene headings just like when calling LoadLevelAdditive normally
 
 ---------
 

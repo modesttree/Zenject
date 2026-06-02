@@ -38,7 +38,7 @@ Alternatively you can inject an intermediary object that tracks the result of th
 
 ### <a id="example"></a>Example
 
-Lets see how we can inject async dependencies through an intermediary object. Async extensions implements `AsyncInject<T>` as this intermediary. You can use it as follows. 
+Let's see how we can inject async dependencies through an intermediary object. Async extensions implements `AsyncInject<T>` as this intermediary. You can use it as follows. 
 
 
 ```csharp
@@ -89,7 +89,7 @@ With the above `AsyncInject<IFoo>` binding, the instance is added to the contain
 
 Once injected to `Bar`, we can check whether the return value of the `async` operation is already available by calling the `TryGetResult`. method. This method will return `false` if there is no result to return. If result is not ready yet, we can listen to the `Completed` event to get the return value when the `async` operation completes.
 
-Alternatively we can use the  following methods to check the results availability.
+Alternatively we can use the  following methods to check the result's availability.
 ```csharp
 // Use HasResult to check if result exists 
 if (_asyncFoo.HasResult)

@@ -191,7 +191,7 @@ public class Greeter : IInitializable, IDisposable
 
 Note that if you go this route that you need to enable UniRx integration as described <a href="../README.md#unirx-integration">here</a>.
 
-As you can see in the the above examples, you can either directly bind a handler method to a signal in an installer using `BindSignal` (first example) or you can have your signal handler attach and detach itself to the signal (second and third examples)
+As you can see in the above examples, you can either directly bind a handler method to a signal in an installer using `BindSignal` (first example) or you can have your signal handler attach and detach itself to the signal (second and third examples)
 
 Details of how this works are explained in the following sections.
 
@@ -516,7 +516,7 @@ For example, Lets say I have a player and i want to save the game when i finish 
 Ok easy, I create ``SignalLevelCompleted`` and then I subscribe it to my ``SaveGameSystem``
 then I also want to save when i reach a checkpoint, again i create ``SignalCheckpointReached``
 and then I subscribe it to my ``SaveGameSystem``
-you are begining to get something like this...
+you are beginning to get something like this...
 ```csharp
 public class Example
 {
@@ -588,10 +588,10 @@ public struct SignalLevelCompleted : ISignalGameSaver{}
 public interface ISignalGameSaver{}
 ```
 
-Now your ``SaveGameSystem`` doesnt knows about CheckPoints nor Level events, and just reacts to signals that save the game.
+Now your ``SaveGameSystem`` doesn't knows about CheckPoints nor Level events, and just reacts to signals that save the game.
 The main difference is in the Signal declaration and Firing
  - ``DeclareSignalWithInterfaces`` works like ``DeclareSignal`` but it declares the interfaces too.
- - ``AbstractFire`` is the same that ``Fire`` but it fires the interfacesjust if you have Declared the signal with interfaces 
+ - ``AbstractFire`` is the same that ``Fire`` but it fires the interfaces just if you have Declared the signal with interfaces 
  otherwise it will throw an exception.
 
 Ok, let's show even more power.
@@ -651,7 +651,7 @@ public interface ISignalAchievementUnlocker{ string AchievementKey {get;}}
 ```
 
 It offers a lot of modularity and abstraction for signals,
-you fire a concrete signal telling what you did and give them functionality trough Interface implementations
+you fire a concrete signal telling what you did and give them functionality through Interface implementations
 
 ### Signals With Subcontainers
 
@@ -667,7 +667,7 @@ In some cases it might be desirable to run a given signal asynchronously.  Async
 
 3. Unexpected state changes can occur while firing just one signal.  For example, an object A might trigger a signal which would trigger some logic that would eventually cause A to be deleted.  If the signal was executed synchronously, then the call stack could eventually return to object A where the signal was fired, and object A might then attempt to execute commands afterwards that causes problems (since object A will have already been deleted)
 
-This is not to say that asynchronous signals are superious to synchronous signals.  Asynchronous signals have their own risks as well.
+This is not to say that asynchronous signals are superior to synchronous signals.  Asynchronous signals have their own risks as well.
 
 1. Debugging can be more difficult, because it isn't clear from the stack trace where the signal was fired.
 
